@@ -98,11 +98,14 @@ public class ApiRequest {
     }
 
     /**
-     * Сессит тело запроса из файла
+     * Устанавливает тело запроса из файла или из inline-значения
      */
     private void setBodyFromFile() {
-        if (body != null && RegexUtil.getMatch(body, ".*\\.json")) {
-            body = replaceVarsIfPresent(FileUtil.readBodyFromJsonDir(body));
+        if (body != null) {
+            if (RegexUtil.getMatch(body, ".*\\.json")) {
+                body = FileUtil.readBodyFromJsonDir(body);
+            }
+            body = replaceVarsIfPresent(body).stripTrailing();
             builder.setBody(body);
         }
     }
